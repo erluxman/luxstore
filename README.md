@@ -1,4 +1,4 @@
-# App releases
+# Lux Store
 
 Downloads of my apps. There is no source code here. Each app has its own releases: see [Releases](../../releases).
 
