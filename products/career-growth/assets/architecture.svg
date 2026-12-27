@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-label="Career Growth — Local-First Agent-Safe Architecture Architecture">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172033"/>
+      <stop offset="50%" stop-color="#121318"/>
+      <stop offset="100%" stop-color="#0F0F12"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="84%" cy="14%" r="36%">
+      <stop offset="0%" stop-color="#FF7E57" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FF7E57" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="380" rx="20" fill="url(#sky)" stroke="#2A2A30" stroke-width="1.5"/>
+  <rect width="960" height="380" rx="20" fill="url(#glow)"/>
+  <text x="34" y="38" fill="#FF7E57" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1.6">FLUTTER + RUST CORE + RUST CLOUDFLARE WORKERS</text>
+  <text x="926" y="38" text-anchor="end" fill="#85838C" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">erluxman.dev · architecture</text>
+  <text x="34" y="70" fill="#F3F1EC" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="24" font-weight="800" letter-spacing="-0.4">Career Growth — Local-First Agent-Safe Architecture</text>
+  <text x="34" y="95" fill="#A09EA7" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13.2">Flutter UI bridged over flutter_rust_bridge to a memory-safe Rust Vault with permissioned AgentDoor &amp; CF edge sync.</text>
+  
+  <g>
+    <rect x="34.0" y="122" width="280.0" height="186" rx="16" fill="#19191D" stroke="#2E2E36" stroke-width="1.2"/>
+    <circle cx="56.0" cy="146" r="4.5" fill="#4FD1C5"/>
+    <text x="68.0" y="150" fill="#85838C" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.2" font-weight="700" letter-spacing="1.1">MOBILE &amp; DESKTOP</text>
+    <text x="52.0" y="178" fill="#F3F1EC" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="800">Flutter + Kotlin</text>
+    <line x1="52.0" y1="188" x2="296.0" y2="188" stroke="#2A2A30" stroke-width="1"/>
+    <text x="52.0" y="210" fill="#A09EA7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2">Riverpod 3.5 + Freezed</text>
+<text x="52.0" y="233" fill="#A09EA7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2">go_router 18</text>
+<text x="52.0" y="256" fill="#A09EA7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2">Kotlin Compose Widgets</text>
+<text x="52.0" y="279" fill="#A09EA7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2">flutter_rust_bridge</text>
+
+  </g>
+  <g>
+    <rect x="340.0" y="122" width="280.0" height="186" rx="16" fill="#EFE6D2" stroke="#EFE6D2" stroke-width="1.2"/>
+    <circle cx="362.0" cy="146" r="4.5" fill="#FF7E57"/>
+    <text x="374.0" y="150" fill="#6E6556" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.2" font-weight="700" letter-spacing="1.1">LOCAL ENGINE</text>
+    <text x="358.0" y="178" fill="#0F0F12" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="800">Rust Core Vault</text>
+    <line x1="358.0" y1="188" x2="602.0" y2="188" stroke="#D6CCB6" stroke-width="1"/>
+    <text x="358.0" y="210" fill="#3D3830" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2">forbid(unsafe_code)</text>
+<text x="358.0" y="233" fill="#3D3830" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2">Bundled rusqlite</text>
+<text x="358.0" y="256" fill="#3D3830" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2">AgentDoor guardrails</text>
+<text x="358.0" y="279" fill="#3D3830" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2">Consent + budgets</text>
+
+  </g>
+  <g>
+    <rect x="646.0" y="122" width="280.0" height="186" rx="16" fill="#19191D" stroke="#2E2E36" stroke-width="1.2"/>
+    <circle cx="668.0" cy="146" r="4.5" fill="#E9C46A"/>
+    <text x="680.0" y="150" fill="#85838C" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.2" font-weight="700" letter-spacing="1.1">EDGE GATEWAY</text>
+    <text x="664.0" y="178" fill="#F3F1EC" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="800">CF Worker (Rust)</text>
+    <line x1="664.0" y1="188" x2="908.0" y2="188" stroke="#2A2A30" stroke-width="1"/>
+    <text x="664.0" y="210" fill="#A09EA7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2">worker-build WASM</text>
+<text x="664.0" y="233" fill="#A09EA7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2">R2 PAYLOADS bucket</text>
+<text x="664.0" y="256" fill="#A09EA7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2">D1 PLANS migrations</text>
+<text x="664.0" y="279" fill="#A09EA7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2">WorkOS auth</text>
+
+  </g>
+  
+  <line x1="318.0" y1="215.0" x2="334.0" y2="215.0" stroke="#FF7E57" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="337.0,215.0 330.0,210.5 330.0,219.5" fill="#FF7E57"/>
+  <line x1="624.0" y1="215.0" x2="640.0" y2="215.0" stroke="#FF7E57" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="643.0,215.0 636.0,210.5 636.0,219.5" fill="#FF7E57"/>
+  
+  <rect x="34.0" y="332" width="116.3" height="26" rx="13" fill="#222227" stroke="#303038" stroke-width="1"/>
+  <text x="92.2" y="348.5" text-anchor="middle" fill="#D5D2CA" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">3.6MB Flutter</text>
+  <rect x="160.3" y="332" width="130.5" height="26" rx="13" fill="#222227" stroke="#303038" stroke-width="1"/>
+  <text x="225.6" y="348.5" text-anchor="middle" fill="#D5D2CA" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">2.5MB Safe Rust</text>
+  <rect x="300.8" y="332" width="180.2" height="26" rx="13" fill="#222227" stroke="#303038" stroke-width="1"/>
+  <text x="390.9" y="348.5" text-anchor="middle" fill="#D5D2CA" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">Rust Cloudflare Worker</text>
+  <rect x="491.0" y="332" width="137.6" height="26" rx="13" fill="#222227" stroke="#303038" stroke-width="1"/>
+  <text x="559.8" y="348.5" text-anchor="middle" fill="#D5D2CA" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">D1 + R2 + WorkOS</text>
+  <rect x="638.6" y="332" width="80.8" height="26" rx="13" fill="#222227" stroke="#303038" stroke-width="1"/>
+  <text x="679.0" y="348.5" text-anchor="middle" fill="#D5D2CA" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">153+ PRs</text>
+</svg>

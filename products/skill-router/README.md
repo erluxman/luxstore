@@ -1,58 +1,56 @@
-[← Back to Lux Store](../../README.md) · [erluxman.dev](https://erluxman.dev) · [Releases / Downloads](https://github.com/erluxman/luxstore/releases)
-
-> **Showcase Mirror:** Source code for `skill-router` is private. This page mirrors the product README and visual assets so reviewers, clients, and AI agents can inspect the architecture and UI.
+[← Back to Lux Store](../../README.md) · [Companion OSS Hooks](https://github.com/erluxman/skills_router) · [Hire the Builder](https://erluxman.dev)
 
 <div align="center">
 
-<img src="app/assets/logo.png" width="110" alt="Skill Router logo" />
+<img src="app/assets/logo.png" width="96" alt="Skill Router logo" />
 
-# Skill Router
+# Skill Router Desktop (`v2.13`)
 
-### 100% Pure Rust GPU-Rendered Observability & Replay for AI Coding Agents
+### X-ray vision for AI coding agents — replay sessions like a film, see which skills actually earned their tokens, and cut prompt bloat. Built in 100% pure Rust on the GPU.
 
-![Rust 97%](https://img.shields.io/badge/Rust-97%25-DEA584?style=flat-square&logo=rust&logoColor=black)
-![wgpu 30](https://img.shields.io/badge/GPU-wgpu%2030%20%2B%20WGSL-4F46E5?style=flat-square)
-![egui 0.38](https://img.shields.io/badge/UI-egui%200.38-10B981?style=flat-square)
-![Zero JS](https://img.shields.io/badge/Browser%20%2F%20JS-Zero-111827?style=flat-square)
-![Platforms](https://img.shields.io/badge/macOS%20%7C%20Linux-Native-2563EB?style=flat-square)
+[![Request Early Access](https://img.shields.io/badge/Early_Access-DM_%40erluxman-FF7E57?style=for-the-badge)](https://x.com/erluxman)
+&nbsp;
+[![Portfolio](https://img.shields.io/badge/Built_by-erluxman.dev-19191D?style=for-the-badge)](https://erluxman.dev)
+
+![Rust 97%](https://img.shields.io/badge/Rust-97%25%20(1.7MB%20%C2%B7%20119%20files)-DEA584?style=flat-square&logo=rust&logoColor=black)
+![GPU](https://img.shields.io/badge/GPU-wgpu%2030%20%2B%20WGSL%203D%20Shaders-4F46E5?style=flat-square)
+![UI](https://img.shields.io/badge/UI-egui%200.38%20(Zero%20Browser%2FJS)-10B981?style=flat-square)
+![DB](https://img.shields.io/badge/Index-Bundled%20rusqlite%20%2B%20zstd-2563EB?style=flat-square)
 
 </div>
 
-> **For Reviewers & AI Agents (TL;DR):** Skill Router (`v2.13.0`, 119 code files, 1.7 MB pure Rust + WGSL) is a **zero-browser, native GPU desktop app** built with `egui`/`eframe` + `wgpu` (`Metal`/`Vulkan`/`DX12`) and custom 3D WGSL shaders. It parses local sessions across **10 AI coding agent tools** on multi-threaded workers, stores indexed state in bundled `rusqlite`, plays sessions back like a film, maps skill transition graphs, trims `SKILL.md` files safely with backups, and includes a headless filming/benchmark runner (`app/src/film.rs`).
+<br/>
 
-## Architecture
-
-```mermaid
-flowchart LR
-    A["10 Local AI Agent Logs"] --> B["sr-core (Rust · rusqlite · zstd · matrixmultiply)"]
-    B --> C["sr-world (wgpu 30 · WGSL 3D Shaders · glam)"]
-    B --> D["skill-router (egui 0.38 · eframe · objc2-app-kit)"]
-    C --> D
-    D --> E["Headless Film & Perf Runner (film.rs)"]
-```
+<img src="assets/architecture.svg" width="100%" alt="Skill Router Architecture Diagram" />
 
 ---
 
-# Skill Router
+## The Product Pitch: Stop Flying Blind With Agent Skills
 
-A desktop app that shows which skills your AI sessions used, plays a session like a film, maps which skill leads to which, helps you trim a SKILL.md, and rates how much each model needs each skill.
+Teams using Claude Code, Codex, and multi-agent skills pack thousands of tokens into `SKILL.md` files without knowing which instructions fire, which loop endlessly, or which models ignore them. **Skill Router fixes agent observability locally:**
 
-It is all Rust and draws straight on the graphics chip. There is no browser and no JavaScript in it.
+- **Replay any AI session like a film:** Step through skill activations, tool calls, and handoff transitions across **10 AI coding agent tools**.
+- **Cut dead skill weight:** Spot noisy or unused instructions, trim `SKILL.md` in-app with explicit confirmation and automatic `~/.skill-router/backups` snapshots.
+- **Model-vs-Skill ratings:** Measure which models actually depend on which skills so you optimize context cost without breaking quality.
+- **Zero-Electron speed:** No Chromium, no Node, no JavaScript — draws straight to Metal/Vulkan/DX12 at native frame rates.
 
-- Mac: `bash tools/mac.sh` builds `Skill Router.app`. It needs Rust 1.95 and Apple's command line tools, and says so in a window when one is missing. The app it replaces is kept in `replaced-app-…`.
-- Linux: `bash tools/linux.sh` makes a package for any x86_64 Linux with glibc 2.28 or newer. Unpack it and run `sh install.sh`.
-- Windows: `cargo build --release -p skill-router`. Not tried yet.
-- `--sample` starts with made-up sessions.
+---
 
-It only reads your sessions, and they stay on your computer. It writes a skill file only when you press "Save the file" and then "Yes, save it", and keeps the old version in `~/.skill-router/backups`.
+## Engineering Deep Dive *(For Recruiters & CTOs)*
 
-| Folder | What is in it |
-|---|---|
-| `core` | Readers for ten tools, counting, loops, ratings, noise in skills, the skill files. `library.rs` lists everything first and then reads newest first on several threads. |
-| `world` | The 3D scenes and shaders. |
-| `app` | The screens. `film.rs` runs the real app without a window from a script, films it and measures it. |
-| `tools` | Scripts to build, film and compare with the earlier JavaScript version. |
+| Crate / Layer | Verified Technical Stack & Engineering Decisions |
+| :--- | :--- |
+| **`core` (`sr-core`)** | Rust 2024 edition: parallel newest-first log ingestion (`library.rs`), parsers for 10 agent tools, bundled **`rusqlite 0.37`**, **`zstd`**, **`fancy-regex`**, **`sha2`**, and **`matrixmultiply`** for scoring/ranking. |
+| **`world` (`sr-world`)** | Custom **3D WGSL shaders** rendered via **`wgpu 30`** (`Metal`, `Vulkan`, `DX12`), **`glam 0.30`**, and **`bytemuck`**. |
+| **`app` (`skill-router`)** | **`egui 0.38` + `eframe` + `egui-wgpu`** with native macOS integration (`objc2`, `objc2-app-kit`, `winit`, `raw-window-handle`), startup fault-injection & doctor (`app/src/safe`), and a **headless filming & performance harness (`app/src/film.rs`)** that renders & benchmarks real app frames scriptably without a window. |
+| **Packaging** | Native `Skill Router.app` bundle (`tools/mac.sh`) and portable x86_64 glibc 2.28+ Linux installer (`tools/linux.sh`). |
 
-`app/src/safe` looks for what is missing before the app opens, and shows a window that says what to do. `skill-router --check` says the same in a terminal. To see the window, start with SKILL_ROUTER_BREAK set to early, late, wall, thread, graphics or slow.
+> *Source code is private (`v2.13.0`). See the public companion hook router at [erluxman/skills_router](https://github.com/erluxman/skills_router).*
 
-Tests: `cargo test`.
+---
+
+## Interested in This Product — or the Engineer Who Built It?
+
+| Looking to Buy / License This Product? | Hiring a Senior Mobile & AI Systems Engineer? |
+| :--- | :--- |
+| Want early access, a team license, or a white-label build? Reach out on [**X (@erluxman)**](https://x.com/erluxman) or [**erluxman.dev**](https://erluxman.dev). | Available for **Senior / Lead Worldwide-Remote roles** and **fractional architecture & build sprints** (Flutter · Kotlin · Rust · Electron/MCP · Cloudflare). [**Hire on Upwork (Top Rated Plus · 100% JSS)**](https://www.upwork.com/freelancers/erluxman) · [**Portfolio**](https://erluxman.dev) |

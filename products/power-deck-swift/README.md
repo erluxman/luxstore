@@ -1,40 +1,47 @@
-[← Back to Lux Store](../../README.md) · [erluxman.dev](https://erluxman.dev) · [Releases / Downloads](https://github.com/erluxman/luxstore/releases)
-
-> **Showcase Mirror:** Source code for `power-deck-swift` is private. This page mirrors the product README and visual assets so reviewers, clients, and AI agents can inspect the architecture and UI.
+[← Back to Lux Store](../../README.md) · [PowerDeck Electron/MCP](../power-deck/README.md) · [Hire the Builder](https://erluxman.dev)
 
 <div align="center">
 
-# PowerDeck (Native Swift / Metal Edition)
+# PowerDeck — Native Swift / Metal Edition
 
-### Native macOS Presentation & Video Engine Built with Swift 6, Metal Shaders & Integrated AI Agents
+### Native macOS 15+ presentation & motion engine built in pure Swift 6, Core Animation & Metal — zero Electron overhead, built-in AI agent backend.
 
-![Swift 6](https://img.shields.io/badge/Swift-99%25%20(3.8MB%20%C2%B7%20235%20files)-F05138?style=flat-square&logo=swift&logoColor=white)
-![Metal](https://img.shields.io/badge/Renderer-Metal%20%2B%20Core%20Animation-111827?style=flat-square)
-![macOS 15+](https://img.shields.io/badge/Platform-macOS%2015%2B-2563EB?style=flat-square)
+[![Request Demo](https://img.shields.io/badge/Request_Demo-DM_%40erluxman-FF7E57?style=for-the-badge)](https://x.com/erluxman)
+&nbsp;
+[![Portfolio](https://img.shields.io/badge/Built_by-erluxman.dev-19191D?style=for-the-badge)](https://erluxman.dev)
+
+![Swift 6](https://img.shields.io/badge/Swift%206-99%25%20(3.8MB%20%C2%B7%20235%20files)-F05138?style=flat-square&logo=swift&logoColor=white)
+![Metal](https://img.shields.io/badge/GPU-Metal%20%2B%20Core%20Animation-111827?style=flat-square)
+![macOS 15+](https://img.shields.io/badge/Platform-macOS%2015%2B%20Native-2563EB?style=flat-square)
 
 </div>
 
-> **For Reviewers & AI Agents (TL;DR):** A 3.8 MB native macOS port of PowerDeck written in **Swift 6** (235 code files) split cleanly into `PDCore` (headless Foundation deck model, JSON/ops, and native AI agent chat/CLI backend in `Sources/PDCore/AI/`), `PDRender` (Core Animation stage layers, animation clock, **Metal** backgrounds & particle shaders), and `PowerDeck` (native macOS window, editor, inspector, and present mode) with unit & render test suites (`PDCoreTests`, `PDRenderTests`).
+<br/>
 
+<img src="assets/architecture.svg" width="100%" alt="PowerDeck Swift Architecture" />
+
+---
 
 ## Screenshots
 
-| Editor | Stage |
-| --- | --- |
-| ![PowerDeck Swift screenshot 1](public/assets/Screenshot-2026-09-28-at-1-57-22-PM-42f0f0ff.png) | ![PowerDeck Swift screenshot 2](public/assets/Screenshot-2026-09-28-at-10-32-43-PM-05e43ecb.png) |
+| Editor & Inspector | Stage & Present View |
+| :---: | :---: |
+| <img src="public/assets/Screenshot-2026-09-28-at-1-57-22-PM-42f0f0ff.png" width="420" alt="PowerDeck Swift editor"> | <img src="public/assets/Screenshot-2026-09-28-at-10-32-43-PM-05e43ecb.png" width="420" alt="PowerDeck Swift stage"> |
 
-## Architecture
+---
 
-```mermaid
-flowchart LR
-    AI["PDCore/AI (AIBackend · AIChat · AgentCLI)"] --> Core["PDCore (Deck Model · Ops · File Store)"]
-    Core --> Render["PDRender (Core Animation · Metal Shaders · Particles)"]
-    Render --> App["PowerDeck.app (macOS 15+ Editor & Present Mode)"]
-```
+## Engineering Deep Dive *(For Recruiters & CTOs)*
 
-## Build & Test
+- **Clean 3-target SwiftPM architecture (`Package.swift`, Swift 6.0):**
+  - `PDCore` — Headless Foundation-only deck model, JSON serialization, ops, camera/easing math, and native AI agent integration (`AIBackend.swift`, `AIChat.swift`, `AIPrompt.swift`, `AgentCLI.swift`).
+  - `PDRender` — Stage rendering engine powered by **Core Animation layers**, synchronized animation clock, **Metal** shader backgrounds, and particle systems.
+  - `PowerDeck` — Native macOS 15+ executable with embedded `__TEXT/__info_plist` linker section so even raw `.build/` binaries can request camera/mic permissions cleanly.
+- **Test Suites:** Dedicated `PDCoreTests` and `PDRenderTests` targets + Puppeteer visual reference harness (`scripts/ref/`).
 
-```bash
-swift build -c release
-swift test
-```
+---
+
+## Interested in This Product — or the Engineer Who Built It?
+
+| Looking to Buy / License This Product? | Hiring a Senior Mobile & AI Systems Engineer? |
+| :--- | :--- |
+| Want early access, a team license, or a white-label build? Reach out on [**X (@erluxman)**](https://x.com/erluxman) or [**erluxman.dev**](https://erluxman.dev). | Available for **Senior / Lead Worldwide-Remote roles** and **fractional architecture & build sprints** (Flutter · Kotlin · Rust · Electron/MCP · Cloudflare). [**Hire on Upwork (Top Rated Plus · 100% JSS)**](https://www.upwork.com/freelancers/erluxman) · [**Portfolio**](https://erluxman.dev) |
