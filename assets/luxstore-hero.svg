@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" role="img" aria-label="Lux Store — Product Showcase and Releases by Laxman Bhattarai">
+  <defs>
+    <linearGradient id="hsky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#1E2D4D"/>
+      <stop offset="55%" stop-color="#3C5075"/>
+      <stop offset="100%" stop-color="#171E2E"/>
+    </linearGradient>
+    <radialGradient id="hsun" cx="80%" cy="46%" r="32%">
+      <stop offset="0%" stop-color="#F5E6C8" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#FF7E57" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FF7E57" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="280" rx="22" fill="#0F0F12" stroke="#2A2A30" stroke-width="1.5"/>
+  <clipPath id="hc"><rect x="1" y="1" width="958" height="278" rx="21"/></clipPath>
+  <g clip-path="url(#hc)">
+    <rect width="960" height="215" fill="url(#hsky)"/>
+    <rect width="960" height="215" fill="url(#hsun)"/>
+    <path d="M0 155 L140 128 L290 144 L455 112 L610 136 L770 108 L960 130 L960 220 L0 220 Z" fill="#2A3956" opacity="0.7"/>
+    <path d="M0 185 L170 165 L350 180 L540 156 L735 174 L960 158 L960 220 L0 220 Z" fill="#141926"/>
+    <rect y="205" width="960" height="75" fill="#0F0F12"/>
+  </g>
+  <text x="38" y="42" fill="#DCE2F2" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1.6" opacity="0.88">LUX STORE · PRODUCT SHOWCASE &amp; RELEASES</text>
+  <text x="922" y="42" text-anchor="end" fill="#DCE2F2" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" opacity="0.75">erluxman.dev · Kathmandu (GMT+5:45)</text>
+  <text x="38" y="84" fill="#F7F5EF" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="31" font-weight="800" letter-spacing="-0.6">Local-First Mobile, Rust &amp; AI Products.</text>
+  <text x="38" y="112" fill="#E3E7F2" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14.5" opacity="0.9">Built to ship, buy, and license — engineered by Laxman Bhattarai (erluxman).</text>
+  <rect x="36" y="176" width="888" height="74" rx="18" fill="#EFE6D2"/>
+  <text x="58" y="202" fill="#5D5549" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">9 PRODUCT SHOWCASES · 45+ REAL SCREENSHOTS · FULL SYSTEM ARCHITECTURES</text>
+  <text x="58" y="229" fill="#0F0F12" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.2" font-weight="800">Flutter · Kotlin · Rust (wgpu / FFI / SQLCipher) · Electron / MCP · Cloudflare</text>
+  <rect x="716" y="195" width="188" height="36" rx="18" fill="#0F0F12"/>
+  <text x="810" y="218" text-anchor="middle" fill="#F3F1EC" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" font-weight="700">Try · License · Hire ↗</text>
+</svg>

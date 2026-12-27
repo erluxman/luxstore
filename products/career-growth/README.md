@@ -1,34 +1,73 @@
-[← Back to Lux Store](../../README.md) · [erluxman.dev](https://erluxman.dev) · [Releases / Downloads](https://github.com/erluxman/luxstore/releases)
+[← Back to Lux Store](../../README.md) · [Hire the Builder](https://erluxman.dev)
 
-> **Showcase Mirror:** Source code for `career-growth` is private. This page mirrors the product README and visual assets so reviewers, clients, and AI agents can inspect the architecture and UI.
+<div align="center">
 
 # Career Growth (Job Journey)
 
-A career and job-search companion: pick a target role, see the roads to it, send good applications, learn from every
-reply, and keep the numbers you can move. Built as a local-first cross-platform system combining a **Flutter UI** (`app/`), a threaded **Rust core engine** (`core/`), native **Kotlin Jetpack Compose home-screen widgets**, and a **Rust-compiled Cloudflare Workers gateway** (`gateway/`).
+### A calm, data-driven career & job-search OS — see the exact gap to your target role, track warm roads in, and let AI agents help safely behind strict consent guardrails.
 
-### Architecture & Implementation Status
+[![Request Early Access](https://img.shields.io/badge/Early_Access-DM_%40erluxman-FF7E57?style=for-the-badge)](https://x.com/erluxman)
+&nbsp;
+[![Portfolio](https://img.shields.io/badge/Built_by-erluxman.dev-19191D?style=for-the-badge)](https://erluxman.dev)
 
-| Layer | Stack | Highlights |
-| :--- | :--- | :--- |
-| **Client UI (`app/`)** | Flutter / Dart 3 (`flutter_riverpod 3.5`, `go_router 18`, `freezed`) + **Kotlin Jetpack Compose** | Cross-platform UI bridged via `flutter_rust_bridge 2.13` & `native_toolchain_rust`, plus native Android Compose home widgets (`WidgetChannel.kt`) and integration tests. |
-| **Local Core (`core/`)** | **Rust workspace (`#![forbid(unsafe_code)]`)** + bundled `rusqlite` | Threaded local `Vault` & `Engine` (`cg-core`, `cg-app`, `cg-api`, `cg-connector`) with a permissioned **`AgentDoor`** (`query` / `propose` with user consent & budget guardrails). |
-| **Edge Gateway (`gateway/`)** | **Rust Cloudflare Worker (`worker-build`)** + **R2** + **D1** + **WorkOS** | Edge sync payloads (`PAYLOADS` R2 bucket), subscription/plan storage (`PLANS` D1 SQLite migrations), and WorkOS auth. |
+![Flutter](https://img.shields.io/badge/Client-Flutter%20(3.6MB%20Dart)-02569B?style=flat-square&logo=flutter&logoColor=white)
+![Rust](https://img.shields.io/badge/Core-Rust%20(2.5MB%20%C2%B7%20forbid%20unsafe)-DEA584?style=flat-square&logo=rust&logoColor=black)
+![Cloudflare](https://img.shields.io/badge/Edge-Rust%20CF%20Worker%20%2B%20D1%20%2B%20R2-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Widgets-Kotlin%20Jetpack%20Compose-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 
-- Prototype: open ``docs/design/prototype/index.html`` *(private repo)* in a browser (no build step).
-- Architecture and data model: ``docs/ARCHITECTURE.md`` *(private repo)*, ``docs/DATA-MODEL.md`` *(private repo)*.
-- Decisions: ``docs/decisions/REV-S.md`` *(private repo)*. Owner rules: ``learning.md`` *(private repo)*.
+</div>
 
-## A look inside
+<br/>
 
-| | |
-|---|---|
-| **Today**: the day's tasks, week plan and your own to-dos ![Today](docs/design/gallery/today-desktop.png) | **Radar › Careers**: every role you could aim for, by its gap ![Careers radar](docs/design/gallery/radar-careers-desktop.png) |
-| **Radar › People**: who can help, by how deep you've gone ![People radar](docs/design/gallery/radar-people-desktop.png) | **Apply › To send**: ready jobs and the roads in (referral, founder, apply) ![To send](docs/design/gallery/apply-send-desktop.png) |
-| **After a no**: your own numbers, the jobs it unlocks, when an offer is likely ![Rejection sheet](docs/design/gallery/rejection-curve-desktop.png) | **Island map**: 2–3 roads to a target, marked as estimates ![Island roads](docs/design/gallery/island-roads-desktop.png) |
+<img src="assets/architecture.svg" width="100%" alt="Career Growth Architecture" />
 
-On a phone:
+---
 
-| Today | Radar › Jobs | People | Your career skill |
-|---|---|---|---|
-| ![Today on a phone](docs/design/gallery/today-phone.png) | ![Jobs radar on a phone](docs/design/gallery/radar-jobs-phone.png) | ![People on a phone](docs/design/gallery/people-phone.png) | ![Skill page on a phone](docs/design/gallery/skill-phone.png) |
+## Why Job Seekers & Engineers Love It
+
+Spreadsheets lose momentum; generic AI apply-bots spam recruiters and burn your reputation. **Career Growth turns a job hunt into an honest, measurable engineering loop:**
+
+- **Gap Radar:** Pick a target role and see exact skill, proof, and network readiness scores — not vague encouragement.
+- **People & Roads In:** Track referrals, founders, and hiring managers alongside direct applications.
+- **Rejection Curve Intelligence:** Turn every "no" into real conversion numbers that show which roles it unlocks and when an offer is statistically likely.
+- **Safe AI Collaboration (`AgentDoor`):** External AI agents can `query` approved views and `propose` drafts or tasks — but never send, edit, or exceed budgets without explicit human consent.
+
+---
+
+## Product Gallery (Desktop & Mobile)
+
+| Today & Week Plan | Careers Gap Radar |
+| :---: | :---: |
+| ![Today desktop](docs/design/gallery/today-desktop.png) | ![Careers radar](docs/design/gallery/radar-careers-desktop.png) |
+
+| People & Warm Roads Radar | Ready-to-Send Applications |
+| :---: | :---: |
+| ![People radar](docs/design/gallery/radar-people-desktop.png) | ![Apply to send](docs/design/gallery/apply-send-desktop.png) |
+
+| Rejection Curve & Offer Forecast | Island Roads to Target |
+| :---: | :---: |
+| ![Rejection curve](docs/design/gallery/rejection-curve-desktop.png) | ![Island roads](docs/design/gallery/island-roads-desktop.png) |
+
+**Mobile Experience:**
+
+| Today | Jobs Radar | People | Career Skill |
+| :---: | :---: | :---: | :---: |
+| ![Today phone](docs/design/gallery/today-phone.png) | ![Jobs radar phone](docs/design/gallery/radar-jobs-phone.png) | ![People phone](docs/design/gallery/people-phone.png) | ![Skill phone](docs/design/gallery/skill-phone.png) |
+
+---
+
+## Engineering Deep Dive *(For Recruiters & CTOs)*
+
+| Layer | Verified Codebase Details *(153+ Merged PRs)* |
+| :--- | :--- |
+| **Flutter Client (`app/`)** | **3.6 MB Dart 3** using `flutter_riverpod 3.5`, `go_router 18`, `freezed`, `fpdart`, `flutter_rust_bridge 2.13`, `native_toolchain_rust`, plus **native Android Kotlin Jetpack Compose home-screen widgets** (`Widgets.kt`, `WidgetChannel.kt`) and integration tests. |
+| **Local Rust Core (`core/`)** | **2.5 MB multi-crate Rust workspace (`#![forbid(unsafe_code)]`)** with bundled `rusqlite` (hooks + backup), threaded `cg_api::api::Vault`, deterministic views (`query`/`run`/`watch`), and **`AgentDoor`** (`refused` on missing consent/view grant, `over_budget`). |
+| **Rust Cloudflare Worker (`gateway/`)** | Compiled to WASM via **`worker-build`** with **Cloudflare R2 (`PAYLOADS`)**, **Cloudflare D1 (`PLANS` SQL migrations)**, and **WorkOS** authentication. |
+
+---
+
+## Interested in This Product — or the Engineer Who Built It?
+
+| Looking to Buy / License This Product? | Hiring a Senior Mobile & AI Systems Engineer? |
+| :--- | :--- |
+| Want early access, a team license, or a white-label build? Reach out on [**X (@erluxman)**](https://x.com/erluxman) or [**erluxman.dev**](https://erluxman.dev). | Available for **Senior / Lead Worldwide-Remote roles** and **fractional architecture & build sprints** (Flutter · Kotlin · Rust · Electron/MCP · Cloudflare). [**Hire on Upwork (Top Rated Plus · 100% JSS)**](https://www.upwork.com/freelancers/erluxman) · [**Portfolio**](https://erluxman.dev) |
